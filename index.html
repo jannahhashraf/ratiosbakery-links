@@ -13,7 +13,7 @@
 <meta property="og:description" content="Order and reserve through our website or App.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500&family=Bebas+Neue&family=Cairo:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --flour:#f7f1e8; --crumb:#efe4d3; --crust:#b8763c; --cocoa:#3b2a20; --soft:#7a6656;
@@ -21,7 +21,7 @@
   *{box-sizing:border-box;margin:0;padding:0}
   body{
     min-height:100vh; background:var(--flour); color:var(--cocoa);
-    font-family:"Bebas Neue",bebasneue,system-ui,sans-serif; display:flex; justify-content:center;
+    font-family:"Bebas Neue",bebasneue,"Cairo",system-ui,sans-serif; display:flex; justify-content:center;
     padding:56px 20px 40px;
     background-image:radial-gradient(circle at 1px 1px, rgba(59,42,32,.06) 1px, transparent 0);
     background-size:18px 18px;
@@ -48,38 +48,51 @@
   a.btn:active{transform:translate(2px,2px); box-shadow:1px 1px 0 var(--cocoa)}
   a.btn.primary{background:var(--flour); color:var(--cocoa); border-color:var(--cocoa)}
   a.btn svg{width:22px; height:22px; flex:none}
-  a.btn .lbl{flex:1; text-align:left}
+  a.btn .lbl{flex:1; text-align:start}
   a.btn .arr{opacity:.6}
   .sect{margin:14px 0 -2px; font-size:12px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; color:var(--soft)}
   .sect:first-child{margin-top:0}
   footer{margin-top:40px; color:var(--soft); font-size:13px}
   footer b{font-family:"Bebas Neue",bebasneue,sans-serif; font-weight:400; color:var(--cocoa)}
+  .lang{
+    position:fixed; top:16px; right:16px; z-index:10;
+    font:inherit; font-size:16px; letter-spacing:1px; color:var(--cocoa);
+    background:var(--flour); border:1.5px solid var(--cocoa); border-radius:20px;
+    padding:6px 14px; cursor:pointer; box-shadow:2px 2px 0 var(--cocoa);
+  }
+  .lang:active{transform:translate(2px,2px); box-shadow:none}
+  html[lang="ar"] body{font-family:"Bebas Neue","Cairo",system-ui,sans-serif}
+  html[lang="ar"] .lbl, html[lang="ar"] .sect, html[lang="ar"] .lang{font-family:"Cairo",sans-serif; letter-spacing:0; text-transform:none}
+  html[lang="ar"] .sect{font-size:14px; font-weight:600}
+  html[lang="ar"] a.btn .arr{transform:scaleX(-1)}
 </style>
 </head>
 <body>
+<button class="lang" id="langBtn" type="button" lang="ar">عربي</button>
 <main>
   <img class="mark" src="/logo.png" alt="Ratios Bakery logo" width="110" height="110">
   <h1>Ratios Bakery</h1>
-  <p class="handle">@ratiosbakery</p>
+  <p class="handle" dir="ltr">@ratiosbakery</p>
 
   <nav id="links"></nav>
 
-  <footer> <b>Ratios</b>.</footer>
+  <footer dir="ltr"> <b>Ratios</b>.</footer>
 </main>
 
 <script>
   /* ── Edit your links here ───────────────────────────────
-     Add, remove or reorder entries. "primary: true" makes the
+     Add, remove or reorder entries. "ar" is the Arabic text
+     shown when the Arabic button is on. "primary: true" makes the
      button stand out. Icons: instagram, message, whatsapp,
      menu, map, phone, tiktok, link. */
   const LINKS = [
-    { heading: "Orders, reservations & Inquiries" },
-    { label: "Order / Reserve through our website", url: "https://ratiosbakery.com",         icon: "menu", primary: true },
-    { label: "Order / Reserve through our app",   url: "/app",                               icon: "app",  primary: true },
-    { label: "WhatsApp 01001040200",          url: "https://wa.me/201001040200",         icon: "whatsapp", primary: true },
-    { label: "Call Us 01111162062",              url: "tel:+201111162062",                  icon: "phone", primary: true },
-    { heading: "Visit us" },
-    { label: "Our locations",                 url: "/locations",                         icon: "map", primary: true },
+    { heading: "Orders, reservations & Inquiries", ar: "الطلبات والحجوزات والاستفسارات" },
+    { label: "Order / Reserve through our website", ar: "اطلب / احجز من خلال موقعنا", url: "https://ratiosbakery.com",         icon: "menu", primary: true },
+    { label: "Order / Reserve through our app",   ar: "اطلب / احجز من خلال تطبيقنا", url: "/app",                               icon: "app",  primary: true },
+    { label: "WhatsApp 01001040200",          ar: "واتساب 01001040200", url: "https://wa.me/201001040200",         icon: "whatsapp", primary: true },
+    { label: "Call Us 01111162062",              ar: "اتصل بنا 01111162062", url: "tel:+201111162062",                  icon: "phone", primary: true },
+    { heading: "Visit us", ar: "زورونا" },
+    { label: "Our locations",                 ar: "فروعنا", url: "/locations",                         icon: "map", primary: true },
   ];
 
   const ICONS = {
@@ -95,20 +108,40 @@
   };
 
   const nav = document.getElementById('links');
-  for (const l of LINKS) {
-    if (l.heading) {
-      const h = document.createElement('p');
-      h.className = 'sect'; h.textContent = l.heading;
-      nav.appendChild(h); continue;
+  function render(lang){
+    nav.innerHTML = '';
+    for (const l of LINKS) {
+      const text = (lang === 'ar' && l.ar) ? l.ar : (l.heading || l.label);
+      if (l.heading) {
+        const h = document.createElement('p');
+        h.className = 'sect'; h.textContent = text;
+        nav.appendChild(h); continue;
+      }
+      const a = document.createElement('a');
+      a.className = 'btn' + (l.primary ? ' primary' : '');
+      a.href = l.url;
+      if (/^https?:/.test(l.url)) { a.target = '_blank'; a.rel = 'noopener'; }
+      a.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[l.icon]||ICONS.link}</svg><span class="lbl"></span><span class="arr">→</span>`;
+      a.querySelector('.lbl').textContent = text;
+      nav.appendChild(a);
+    }
   }
-    const a = document.createElement('a');
-    a.className = 'btn' + (l.primary ? ' primary' : '');
-    a.href = l.url;
-    if (/^https?:/.test(l.url)) { a.target = '_blank'; a.rel = 'noopener'; }
-    a.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[l.icon]||ICONS.link}</svg><span class="lbl"></span><span class="arr">→</span>`;
-    a.querySelector('.lbl').textContent = l.label;
-    nav.appendChild(a);
+
+  /* ── Language switch (remembered between pages) ── */
+  function setLang(lang){
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    const b = document.getElementById('langBtn');
+    b.textContent = lang === 'ar' ? 'English' : 'عربي';
+    b.lang = lang === 'ar' ? 'en' : 'ar';
+    render(lang);
+    try { localStorage.setItem('ratios-lang', lang); } catch(e){}
   }
+  let saved = 'en';
+  try { saved = localStorage.getItem('ratios-lang') || 'en'; } catch(e){}
+  document.getElementById('langBtn').onclick = () =>
+    setLang(document.documentElement.lang === 'ar' ? 'en' : 'ar');
+  setLang(saved);
 </script>
 </body>
 </html>
