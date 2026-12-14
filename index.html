@@ -24,12 +24,10 @@
   }
   main{width:100%; max-width:420px; text-align:center}
   .mark{
-    width:96px; height:96px; margin:0 auto 20px; border-radius:50%;
-    background:var(--cocoa); color:var(--flour); display:grid; place-items:center;
-    font-family:Fraunces,serif; font-size:30px; font-weight:600; letter-spacing:.02em;
+    display:block; width:110px; height:110px; margin:0 auto 20px;
+    border-radius:50%; object-fit:cover; background:#fff;
     box-shadow:0 0 0 6px var(--flour), 0 0 0 7px var(--crust);
   }
-  .mark span{font-size:15px; vertical-align:super; color:var(--crust); margin:0 1px}
   h1{font-family:Fraunces,serif; font-weight:600; font-size:34px; letter-spacing:-.01em}
   .handle{color:var(--soft); margin-top:4px; font-size:15px}
   .tag{
@@ -57,7 +55,7 @@
 </head>
 <body>
 <main>
-  <div class="mark" aria-hidden="true">R<span>:</span>B</div>
+  <img class="mark" src="/logo.png" alt="Ratios Bakery logo" width="110" height="110">
   <h1>Ratios Bakery</h1>
   <p class="handle">@ratiosbakery</p>
   <p class="tag">Artisan Bakery.</p>
