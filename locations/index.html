@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ratios Bakery · Locations</title>
+<meta name="description" content="Find a Ratios Bakery branch: opening hours, directions and contact.">
+<meta property="og:title" content="Ratios Bakery · Locations">
+<meta property="og:description" content="Find a Ratios Bakery branch: opening hours, directions and contact.">
+<meta property="og:image" content="https://ratiosbakery.vercel.app/logo.png">
+<meta property="og:url" content="https://ratiosbakery.vercel.app/locations">
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --flour:#f7f1e8; --crust:#b8763c; --cocoa:#3b2a20; --soft:#7a6656;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    min-height:100vh; background:var(--flour); color:var(--cocoa);
+    font-family:"Bebas Neue",bebasneue,system-ui,sans-serif; display:flex; justify-content:center;
+    padding:56px 20px 40px;
+    background-image:radial-gradient(circle at 1px 1px, rgba(59,42,32,.06) 1px, transparent 0);
+    background-size:18px 18px;
+  }
+  main{width:100%; max-width:420px; text-align:center}
+  .mark{display:block; width:110px; height:110px; margin:0 auto 20px; border-radius:50%; object-fit:cover; background:#fff}
+  h1{font-weight:400; font-size:34px; letter-spacing:2px}
+  .sub{color:var(--soft); margin:4px 0 30px; font-size:15px; letter-spacing:1px}
+
+  .branch{
+    text-align:left; border:1.5px solid var(--cocoa); border-radius:14px;
+    padding:18px; margin-bottom:16px; box-shadow:3px 3px 0 var(--cocoa);
+  }
+  .branch h2{font-weight:400; font-size:26px; letter-spacing:1.5px; line-height:1}
+  .row{display:flex; align-items:center; gap:8px; margin-top:10px; font-size:17px; letter-spacing:.5px}
+  .row svg{width:18px; height:18px; flex:none; color:var(--soft)}
+  .status{font-size:14px; letter-spacing:1px; padding:2px 8px; border-radius:20px; border:1px solid currentColor; margin-left:auto}
+  .status.open{color:#3f7a4a}
+  .status.closed{color:var(--soft)}
+  .note{
+    margin-top:12px; padding:8px 12px; border-radius:10px; background:rgba(184,118,60,.12);
+    font-size:16px; letter-spacing:.5px; display:flex; gap:8px; align-items:center;
+  }
+  .note a{color:var(--cocoa)}
+  .actions{display:flex; gap:10px; margin-top:16px}
+  .actions a{
+    flex:1; display:flex; align-items:center; justify-content:center; gap:8px;
+    text-decoration:none; color:var(--cocoa); border:1.5px solid var(--cocoa); border-radius:12px;
+    padding:11px 10px; font-size:18px; letter-spacing:1px; box-shadow:2px 2px 0 var(--cocoa);
+    transition:transform .12s, box-shadow .12s;
+  }
+  .actions a:active{transform:translate(2px,2px); box-shadow:0 0 0 var(--cocoa)}
+  .actions svg{width:18px; height:18px}
+
+  .back{display:inline-block; margin-top:24px; color:var(--cocoa); font-size:18px; letter-spacing:1px; text-decoration:none; border-bottom:1.5px solid var(--cocoa)}
+  footer{margin-top:40px; font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <a href="/"><img class="mark" src="/logo.png" alt="Ratios Bakery logo" width="110" height="110"></a>
+  <h1>Our Locations</h1>
+  <p class="sub">Open daily · Cairo time</p>
+
+  <div id="branches"></div>
+
+  <a class="back" href="/">← Back to Ratios Bakery</a>
+  <footer>RATIOS.</footer>
+</main>
+
+<script>
+  /* ── Edit your branches here ─────────────────────────────
+     open / close use 24-hour time ("07:30", "14:00", "18:00").
+     Leave phone as "" to hide the Call button.
+     note: optional message shown on the branch card. */
+  const BRANCHES = [
+    { name: "OG Branch",         maps: "https://maps.app.goo.gl/SGavs4fhK4XvXRtD7", open: "07:30", close: "14:00", phone: "01001040200", note: "" },
+    { name: "Ratios Underground", maps: "https://maps.app.goo.gl/Mhoid5LDwrcMHTNR9", open: "07:30", close: "18:00", phone: "01111162062", note: "Dine-in by reservation only" },
+    { name: "Ratios GEM",        maps: "https://maps.app.goo.gl/pUbCs2AAZ6PzYPRg8", open: "07:30", close: "18:00", phone: "",            note: "" },
+  ];
+  const RESERVE_URL = "https://ratiosbakery.com";
+
+  const I = {
+    clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+    phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+    info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" width="18" height="18"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>'
+  };
+
+  const fmt = t => { let [h,m] = t.split(":").map(Number); const ap = h>=12?"PM":"AM"; h = h%12||12; return `${h}:${String(m).padStart(2,"0")} ${ap}`; };
+  const mins = t => { const [h,m] = t.split(":").map(Number); return h*60+m; };
+  function cairoNow(){
+    const p = new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+    const g = k => Number(p.find(x=>x.type===k).value);
+    return g("hour")%24*60 + g("minute");
+  }
+  const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+  function render(){
+    const now = cairoNow();
+    document.getElementById("branches").innerHTML = BRANCHES.map(b => {
+      const open = now >= mins(b.open) && now < mins(b.close);
+      const tel = b.phone ? "+2" + b.phone.replace(/\D/g,"") : "";
+      return `<article class="branch">
+        <h2>${esc(b.name)}</h2>
+        <div class="row">${I.clock}<span>Daily ${fmt(b.open)} – ${fmt(b.close)}</span>
+          <span class="status ${open?"open":"closed"}">${open?"Open now":"Closed now"}</span></div>
+        ${b.phone ? `<div class="row">${I.phone}<span>${esc(b.phone)}</span></div>` : ""}
+        ${b.note ? `<div class="note">${I.info}<span>${esc(b.note)} · <a href="${RESERVE_URL}" target="_blank" rel="noopener">Reserve</a></span></div>` : ""}
+        <div class="actions">
+          <a href="${b.maps}" target="_blank" rel="noopener">${I.pin}Directions</a>
+          ${tel ? `<a href="tel:${tel}">${I.phone}Call</a>` : ""}
+        </div>
+      </article>`;
+    }).join("");
+  }
+  render();
+  setInterval(render, 60000);
+</script>
+</body>
+</html>
