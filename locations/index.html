@@ -75,18 +75,19 @@
   /* ── Edit your branches here ─────────────────────────────
      open / close use 24-hour time ("07:30", "14:00", "18:00").
      Leave phone as "" to hide the Call button.
-     note: optional message shown on the branch card. */
+     note: optional message shown on the branch card.
+     reserve: booking link, shows a Reserve button (leave "" to hide). */
   const BRANCHES = [
-    { name: "OG Branch",         maps: "https://maps.app.goo.gl/SGavs4fhK4XvXRtD7", open: "07:30", close: "14:00", phone: "01001040200", note: "" },
-    { name: "Ratios Underground", maps: "https://maps.app.goo.gl/Mhoid5LDwrcMHTNR9", open: "07:30", close: "18:00", phone: "01111162062", note: "Dine-in by reservation only" },
-    { name: "Ratios GEM",        maps: "https://maps.app.goo.gl/pUbCs2AAZ6PzYPRg8", open: "07:30", close: "18:00", phone: "01155515577", note: "" },
+    { name: "OG Branch",         maps: "https://maps.app.goo.gl/SGavs4fhK4XvXRtD7", open: "07:30", close: "14:00", phone: "01001040200", note: "", reserve: "" },
+    { name: "Ratios Underground", maps: "https://maps.app.goo.gl/Mhoid5LDwrcMHTNR9", open: "07:30", close: "18:00", phone: "01111162062", note: "Dine-in by reservation only", reserve: "https://calendar.dineplan.com/ratios-underground/guests" },
+    { name: "Ratios GEM",        maps: "https://maps.app.goo.gl/pUbCs2AAZ6PzYPRg8", open: "07:30", close: "18:00", phone: "01155515577", note: "", reserve: "" },
   ];
-  const RESERVE_URL = "https://ratiosbakery.com";
 
   const I = {
     clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
     pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
     phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+    cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
     info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" width="18" height="18"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>'
   };
 
@@ -109,10 +110,11 @@
         <div class="row">${I.clock}<span>Daily ${fmt(b.open)} – ${fmt(b.close)}</span>
           <span class="status ${open?"open":"closed"}">${open?"Open now":"Closed now"}</span></div>
         ${b.phone ? `<div class="row">${I.phone}<span>${esc(b.phone)}</span></div>` : ""}
-        ${b.note ? `<div class="note">${I.info}<span>${esc(b.note)} · <a href="${RESERVE_URL}" target="_blank" rel="noopener">Reserve</a></span></div>` : ""}
+        ${b.note ? `<div class="note">${I.info}<span>${esc(b.note)}${b.reserve ? ` · <a href="${b.reserve}" target="_blank" rel="noopener">Book a table</a>` : ""}</span></div>` : ""}
         <div class="actions">
           <a href="${b.maps}" target="_blank" rel="noopener">${I.pin}Directions</a>
           ${tel ? `<a href="tel:${tel}">${I.phone}Call</a>` : ""}
+          ${b.reserve ? `<a href="${b.reserve}" target="_blank" rel="noopener">${I.cal}Reserve</a>` : ""}
         </div>
       </article>`;
     }).join("");
