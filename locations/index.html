@@ -138,6 +138,7 @@
       </article>`;
     }).join("");
   }
+  try { localStorage.removeItem("ratios-lang"); } catch(e){}
   function setLang(lang){
     L = T[lang] || T.en;
     document.documentElement.lang = lang;
@@ -147,10 +148,10 @@
     b.textContent = lang === "ar" ? "English" : "عربي";
     b.lang = lang === "ar" ? "en" : "ar";
     render();
-    try { localStorage.setItem("ratios-lang", lang); } catch(e){}
+    try { sessionStorage.setItem("ratios-lang", lang); } catch(e){}
   }
   let saved = "en";
-  try { saved = localStorage.getItem("ratios-lang") || "en"; } catch(e){}
+  try { saved = sessionStorage.getItem("ratios-lang") || "en"; } catch(e){}
   document.getElementById("langBtn").onclick = () =>
     setLang(document.documentElement.lang === "ar" ? "en" : "ar");
   setLang(saved);
