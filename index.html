@@ -31,7 +31,7 @@
   h1{font-family:Fraunces,serif; font-weight:600; font-size:34px; letter-spacing:-.01em}
   .handle{color:var(--soft); margin-top:4px; font-size:15px}
   .tag{
-    margin:18px auto 30px; font-family:Fraunces,serif; font-style:italic;
+    margin:18px auto 30px; font-family:bebasneue; font-style:italic;
     font-size:18px; color:var(--cocoa); max-width:320px; line-height:1.4;
   }
   nav{display:flex; flex-direction:column; gap:12px}
@@ -50,7 +50,7 @@
   .sect{margin:14px 0 -2px; font-size:12px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; color:var(--soft)}
   .sect:first-child{margin-top:0}
   footer{margin-top:40px; color:var(--soft); font-size:13px}
-  footer b{font-family:Fraunces,serif; font-weight:600; color:var(--crust)}
+  footer b{font-family:bebasneue; font-weight:600; color:var(--crust)}
 </style>
 </head>
 <body>
@@ -62,7 +62,7 @@
 
   <nav id="links"></nav>
 
-  <footer>Every bake starts with the right <b>ratio</b>.</footer>
+  <footer> <b>Ratios</b>.</footer>
 </main>
 
 <script>
@@ -71,14 +71,11 @@
      button stand out. Icons: instagram, message, whatsapp,
      menu, map, phone, tiktok, link. */
   const LINKS = [
-    { heading: "Orders & reservations" },
-    { label: "Order or reserve through our website", url: "https://ratiosbakery.com",         icon: "menu", primary: true },
-    { label: "Order or reserve through our app",   url: "/app",                               icon: "app",  primary: true },
+    { heading: "Orders, reservations & Inquiries" },
+    { label: "Order / Reserve through our website", url: "https://ratiosbakery.com",         icon: "menu", primary: true },
+    { label: "Order / Reserve through our app",   url: "/app",                               icon: "app",  primary: true },
     { label: "WhatsApp 01001040200",          url: "https://wa.me/201001040200",         icon: "whatsapp", primary: true },
-    { label: "Call 01111162062",              url: "tel:+201111162062",                  icon: "phone", primary: true },
-    { heading: "Follow us" },
-    { label: "Follow on Instagram",           url: "https://instagram.com/ratiosbakery", icon: "instagram" },
-  ];
+    { label: "Call Us 01111162062",              url: "tel:+201111162062",                  icon: "phone", primary: 
 
   const ICONS = {
     instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>',
